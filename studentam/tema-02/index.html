@@ -3,6 +3,7 @@
 <html data-lang="uk" lang="uk">
 <head>
 <meta charset="utf-8"/>
+<meta content="light only" name="color-scheme"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Юрисдикція і підсудність у цивільному процесі: куди подавати позов | Сергій Герасимчук</title>
 <meta content="Куди подавати цивільний позов: юрисдикція (ст. 19 ЦПК), виключна підсудність (ст. 30), підсудність за вибором позивача (ст. 28), наслідки помилки. Схема і таблиці." name="description"/>
@@ -302,6 +303,13 @@ nav .links a.xedu{display:inline-flex;align-self:flex-start;height:38px;min-heig
 html{scroll-padding-top:80px}
 }
 @media print{.burger{display:none!important}}
+/* Language switch 18.12.2026: clearer active language */
+.lang{border:1.5px solid var(--navy);border-radius:3px;overflow:hidden;background:#fff}
+.lang a{color:var(--navy);font:700 13px/1 Inter,sans-serif;letter-spacing:.04em;min-width:46px;min-height:36px;-webkit-tap-highlight-color:transparent}
+.lang a+a{border-left:1.5px solid var(--navy)}
+.lang a[aria-current=true]{background:var(--navy);color:#fff;cursor:default}
+.lang a[aria-current=false]:hover,.lang a[aria-current=false]:focus-visible{background:rgba(197,165,106,.28)}
+.burger{border:1.5px solid var(--navy);border-radius:3px;background:#fff}
 </style><style>
 .art{max-width:720px;margin:0 auto;padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(48px,6vw,96px)}
 .art .crumb{font:600 12px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--goldtxt);text-decoration:none}
