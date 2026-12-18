@@ -277,19 +277,51 @@ p.gl::before{content:attr(data-g);position:absolute;left:0;top:19px;width:9em;fo
 .talks article:has(.poster)>*,.talks article:has(.side45)>*{grid-column:2}
 .talks article:has(.poster)>.poster,.talks article:has(.side45)>.side45{grid-column:1;grid-row:1/span 8}
 @media(max-width:600px){.talks article:has(.poster),.talks article:has(.side45){display:block}.photo.poster,.photo.side45{margin-bottom:16px}.photo.poster{aspect-ratio:3/2}}
+/* EDU button 18.12.2026: desktop next to UA/EN, phone first in menu strip */
+.xedu{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1.5px solid var(--gold);border-radius:17px;color:var(--navy);text-decoration:none;font:600 13px/1 Inter,sans-serif;letter-spacing:.12em;background:rgba(197,165,106,.12);transition:background-color .2s}
+.xedu:hover,.xedu:focus-visible{background:rgba(197,165,106,.3)}
+.xedu .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tools{display:flex;align-items:center;gap:10px;margin-left:auto}.links .xedu{display:none}
+@media(max-width:600px){.tools>.xedu{display:none}.links a.xedu{display:inline-flex;height:30px;min-height:30px;margin:5px 0;padding:0 12px;font-size:12px}}
+@media print{.xedu{display:none!important}}
+/* Burger menu 18.12.2026: phone and narrow tablet */
+.burger{display:none;align-items:center;justify-content:center;width:44px;height:40px;padding:0;border:1px solid var(--rule);border-radius:2px;background:transparent;cursor:pointer;color:var(--navy)}
+.burger i{display:block;width:20px;height:2px;background:currentColor;position:relative;transition:background .2s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;transition:transform .2s}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.open .burger i{background:transparent}.open .burger i::before{transform:translateY(6px) rotate(45deg)}.open .burger i::after{transform:translateY(-6px) rotate(-45deg)}
+.burger .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:900px){
+.burger{display:inline-flex}
+nav .wrap{flex-wrap:wrap;gap:8px 10px;padding-bottom:12px}
+.tools>.xedu{display:none}
+nav .links{display:none!important;order:3;width:100%;flex-direction:column;flex-wrap:nowrap;gap:0;margin-top:6px;padding:4px 0 2px;border-top:1px solid var(--rule);overflow-y:auto;max-height:calc(100vh - 80px)}
+nav .wrap.open .links{display:flex!important}
+nav .links a{display:flex;align-items:center;min-height:48px;font-size:17px;border-bottom:1px solid var(--rule)}
+nav .links a:last-child{border-bottom:0}
+nav .links a.xedu{display:inline-flex;align-self:flex-start;height:38px;min-height:38px;margin:12px 0 8px;padding:0 18px;font-size:13px;border:1.5px solid var(--gold)}
+html{scroll-padding-top:80px}
+}
+@media print{.burger{display:none!important}}
 </style></head>
 <body>
 <nav aria-label="Menu">
 <div class="wrap">
 <a class="who" href="#top"><span lang="en">Serhii Herasymchuk</span></a>
-<div class="links">
+<div class="links" id="menu">
+<a class="xedu" href="/studentam/">EDU<span class="vh" lang="en"> — materials for students</span></a>
 <a href="#about"><span lang="en">About</span></a>
 <a href="#talks"><span lang="en">Speaking</span></a>
 <a href="#ideas"><span lang="en">Ideas</span></a>
 <a href="#work"><span lang="en">Writing</span></a>
 <a href="#path"><span lang="en">Career</span></a>
 <a href="#contact"><span lang="en">Contact</span></a></div>
-<div aria-label="Language" class="lang" role="group"><a aria-current="false" href="/" hreflang="uk">UA</a><a aria-current="true" href="/en/" hreflang="en">EN</a></div>
+<div class="tools"><a class="xedu" href="/studentam/">EDU<span class="vh" lang="en"> — materials for students</span></a>
+<div aria-label="Language" class="lang" role="group"><a aria-current="false" href="/" hreflang="uk">UA</a><a aria-current="true" href="/en/" hreflang="en">EN</a></div></div>
+<button aria-controls="menu" aria-expanded="false" class="burger" type="button"><i></i><span class="vh" lang="en">Menu</span></button>
+<script>(function(){var b=document.querySelector('nav .burger'),w=b.parentNode,m=document.getElementById('menu');function set(o){w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(){set(!w.classList.contains('open'))});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}})})();</script>
 </div>
 </nav>
 <header class="band hero" id="top">
