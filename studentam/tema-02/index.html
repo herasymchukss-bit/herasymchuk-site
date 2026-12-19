@@ -369,6 +369,12 @@ html{scroll-padding-top:80px}
 .share .sh-copy,.share .sh-native{background:var(--navy);border-color:var(--navy);color:#fff}
 .share a:hover,.share button:hover{background:rgba(197,165,106,.18)}.share .sh-copy:hover,.share .sh-native:hover{background:#16294a}
 .share [hidden]{display:none!important}
+.by .sh-top{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;padding:0 14px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--navy);font:600 14px/1 Inter,sans-serif;cursor:pointer}
+.by .sh-top:hover{background:rgba(197,165,106,.18)}
+.share.flash{animation:shflash 1.6s ease-out}
+@keyframes shflash{0%{background:rgba(197,165,106,.35)}100%{background:transparent}}
+@media(max-width:600px){.by .sh-top span{display:none}.by .sh-top{padding:0;width:44px}}
+@media print{.sh-top{display:none}}
 .art .share+.end{margin-top:28px}
 @media print{.share{display:none}}
 </style></head>
@@ -393,7 +399,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList
 </div>
 </nav><main><article class="art"><a class="crumb" href="/studentam/">Матеріали для студентів · Тема 2</a>
 <h1>Куди подавати позов: юрисдикція і підсудність за 5 питань</h1>
-<div class="by"><img alt="" height="56" src="/img/portrait.jpg" width="56"/><div><b>Сергій Герасимчук</b><span>Кандидат юридичних наук, доцент, доцент кафедри національного та міжнародного права Університету митної справи та фінансів</span><span>ЦПК у редакції від <time datetime="2026-11-25">25.11.2026</time></span></div></div>
+<div class="by"><img alt="" height="56" src="/img/portrait.jpg" width="56"/><div><b>Сергій Герасимчук</b><span>Кандидат юридичних наук, доцент, доцент кафедри національного та міжнародного права Університету митної справи та фінансів</span><span>ЦПК у редакції від <time datetime="2026-11-25">25.11.2026</time></span></div><button aria-label="Поділитися сторінкою" class="sh-top" title="Поділитися сторінкою" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" x2="15.4" y1="13.5" y2="17.5"></line><line x1="15.4" x2="8.6" y1="6.5" y2="10.5"></line></svg><span>Поділитися</span></button></div>
 <p class="lead">Перш ніж писати позов, треба відповісти на два питання. Юрисдикція: чи належить спір до цивільного судочинства взагалі. Підсудність: який саме суд його розглядає. Помилка на першому кроці коштує місяців.</p>
 <h2>Схема: п'ять питань по черзі</h2>
 <div class="flow">
@@ -475,6 +481,9 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.
 for(const el of els){el.classList.add('rv');io.observe(el)}}}
 </script>
 <script>
+document.querySelectorAll('.sh-top').forEach(function(t){t.addEventListener('click',function(){var s=document.querySelector('.share');if(!s)return;
+if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:s.dataset.title,url:s.dataset.url}).catch(function(){});return}
+s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});s.classList.remove('flash');void s.offsetWidth;s.classList.add('flash');var c=s.querySelector('.sh-copy');if(c)c.focus({preventScroll:true})})});
 document.querySelectorAll('.share').forEach(function(s){var u=s.dataset.url,t=s.dataset.title,n=s.querySelector('.sh-native'),c=s.querySelector('.sh-copy');
 if(navigator.share&&matchMedia('(pointer:coarse)').matches){n.hidden=false;n.addEventListener('click',function(){navigator.share({title:t,url:u}).catch(function(){})})}
 c.addEventListener('click',function(){var d=function(){var o=c.dataset.label;c.textContent=c.dataset.done;setTimeout(function(){c.textContent=o},2000)};

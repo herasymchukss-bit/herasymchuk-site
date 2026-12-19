@@ -337,6 +337,12 @@ html{scroll-padding-top:80px}
 .share .sh-copy,.share .sh-native{background:var(--navy);border-color:var(--navy);color:#fff}
 .share a:hover,.share button:hover{background:rgba(197,165,106,.18)}.share .sh-copy:hover,.share .sh-native:hover{background:#16294a}
 .share [hidden]{display:none!important}
+.by .sh-top{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;padding:0 14px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--navy);font:600 14px/1 Inter,sans-serif;cursor:pointer}
+.by .sh-top:hover{background:rgba(197,165,106,.18)}
+.share.flash{animation:shflash 1.6s ease-out}
+@keyframes shflash{0%{background:rgba(197,165,106,.35)}100%{background:transparent}}
+@media(max-width:600px){.by .sh-top span{display:none}.by .sh-top{padding:0;width:44px}}
+@media print{.sh-top{display:none}}
 .art .share+.end{margin-top:28px}
 @media print{.share{display:none}}
 </style></head>
@@ -361,7 +367,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList
 </div>
 </nav><main><article class="art"><a class="crumb" href="/en/#ideas">Law that works · Episode 1</a>
 <h1>Chat screenshots in court: evidence or not?</h1>
-<div class="by"><img alt="" height="56" src="/img/portrait.jpg" width="56"/><div><b>Serhii Herasymchuk</b><span>PhD in Law, Associate Professor, Department of National and International Law, University of Customs and Finance; mediator</span><span><time datetime="2026-12-18">18 December 2026</time> · 3 minutes</span></div></div>
+<div class="by"><img alt="" height="56" src="/img/portrait.jpg" width="56"/><div><b>Serhii Herasymchuk</b><span>PhD in Law, Associate Professor, Department of National and International Law, University of Customs and Finance; mediator</span><span><time datetime="2026-12-18">18 December 2026</time> · 3 minutes</span></div><button aria-label="Share this page" class="sh-top" title="Share this page" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" x2="15.4" y1="13.5" y2="17.5"></line><line x1="15.4" x2="8.6" y1="6.5" y2="10.5"></line></svg><span>Share</span></button></div>
 <figure class="listen"><figcaption>Listen · audio in Ukrainian <span>2:42</span></figcaption><audio controls="" preload="none" src="/audio/skrinshot-perepysky.mp3">Your browser cannot play audio. <a href="/audio/skrinshot-perepysky.mp3">Download mp3</a></audio></figure>
 <p class="lead">You agree on something in a messenger, and then the other person goes back on their word. The first thing we do is take a screenshot, and it feels as if the evidence is already in our pocket.</p>
 <h2>Is a chat screenshot evidence in court?</h2>
@@ -404,6 +410,9 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.
 for(const el of els){el.classList.add('rv');io.observe(el)}}}
 </script>
 <script>
+document.querySelectorAll('.sh-top').forEach(function(t){t.addEventListener('click',function(){var s=document.querySelector('.share');if(!s)return;
+if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:s.dataset.title,url:s.dataset.url}).catch(function(){});return}
+s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});s.classList.remove('flash');void s.offsetWidth;s.classList.add('flash');var c=s.querySelector('.sh-copy');if(c)c.focus({preventScroll:true})})});
 document.querySelectorAll('.share').forEach(function(s){var u=s.dataset.url,t=s.dataset.title,n=s.querySelector('.sh-native'),c=s.querySelector('.sh-copy');
 if(navigator.share&&matchMedia('(pointer:coarse)').matches){n.hidden=false;n.addEventListener('click',function(){navigator.share({title:t,url:u}).catch(function(){})})}
 c.addEventListener('click',function(){var d=function(){var o=c.dataset.label;c.textContent=c.dataset.done;setTimeout(function(){c.textContent=o},2000)};
