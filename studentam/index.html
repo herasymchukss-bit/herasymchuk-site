@@ -33,6 +33,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=Inter:wght@400;500;600&amp;display=swap&amp;subset=cyrillic" rel="stylesheet"/>
+<script>/* low-vision prefs, applied before paint */try{var v=JSON.parse(localStorage.getItem('sh-vis')||'{}'),c=document.documentElement.classList;if(v.big)c.add('vis-big');if(v.hc||(v.hc===undefined&&matchMedia('(prefers-contrast: more)').matches))c.add('vis-hc')}catch(e){}</script>
 <style>
 /* VOICE formal and warm: the homepage of a U.S. law professor who also serves and speaks
    IDEA a quality magazine profile: big portrait, serif name, calm columns, the record laid out like a CV
@@ -310,6 +311,60 @@ html{scroll-padding-top:80px}
 .lang a[aria-current=true]{background:var(--navy);color:#fff;cursor:default}
 .lang a[aria-current=false]:hover,.lang a[aria-current=false]:focus-visible{background:rgba(197,165,106,.28)}
 .burger{border:1.5px solid var(--navy);border-radius:3px;background:#fff}
+/* Accessibility 19.12.2026: WCAG 2.2 AA fixes and low-vision switch (.vis) */
+:root{--goldtxt:#7a5e2b}
+.skip{position:absolute;left:12px;top:-80px;z-index:50;background:var(--navy);color:#fff!important;padding:12px 18px;font:600 16px/1 Inter,sans-serif;border-radius:3px;text-decoration:none}
+.skip:focus{top:10px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:2px}
+.band.dark :focus-visible,.cta :focus-visible,footer :focus-visible,.listen :focus-visible{outline-color:#fff}
+.kind{font-size:12px}.ideas .tag,.chron-list time,.flow .k{font-size:12.5px}.poster .pm{font-size:12px}
+.vis{position:relative}
+.vis-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:46px;padding:0 10px;border:1.5px solid var(--navy);border-radius:3px;background:#fff;color:var(--navy);cursor:pointer;font:700 13px/1 Inter,sans-serif}
+.vis-btn svg{width:22px;height:22px;flex:none}
+.vis-btn[aria-expanded=true],.vis-btn:hover{background:rgba(197,165,106,.28)}
+.vis-btn .vh,.vis .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vis-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:20;width:min(300px,calc(100vw - 32px));background:#fff;color:#111;border:2px solid var(--navy);border-radius:4px;box-shadow:0 10px 30px rgba(9,26,46,.18);padding:16px}
+.vis-panel[hidden]{display:none}
+.vis-panel .vis-h{margin:0 0 12px;font:600 17px/1.3 Inter,sans-serif;color:var(--navy)}
+.vis-panel button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin:0 0 8px;padding:8px 12px;border:1.5px solid var(--navy);border-radius:3px;background:#fff;color:var(--navy);font:600 16px/1.25 Inter,sans-serif;text-align:left;cursor:pointer}
+.vis-panel button b{flex:none;width:34px;display:inline-flex;justify-content:center;font:700 18px/1 Inter,sans-serif;text-align:center}
+.vis-panel button[aria-pressed=true]{background:var(--navy);color:#fff}
+.vis-panel button[aria-pressed=true]::after{content:"✓";margin-left:auto;font-size:18px}
+.vis-panel button:hover{background:rgba(197,165,106,.28)}.vis-panel button[aria-pressed=true]:hover{background:#14305a}
+.vis-panel .vis-reset{min-height:44px;margin:4px 0 0;border-color:transparent;text-decoration:underline;text-underline-offset:3px;font-weight:500;justify-content:center}
+@media(min-width:901px) and (max-width:1180px){nav .wrap{column-gap:16px}.links{gap:16px}.links a{font-size:14.5px}.tools{gap:8px}}
+@media(max-width:600px){nav .wrap{column-gap:8px}.who{font-size:18px}.tools{gap:6px}.lang a{min-width:40px}.vis-btn{min-width:40px;padding:0 8px}.burger{width:42px}}
+@media(max-width:900px){.vis{position:static}.vis-panel{right:max(5vw,16px);top:calc(100% + 4px)}}
+@media print{.vis,.skip{display:none!important}}
+/* bigger text: whole content scales, layout reflows */
+html.vis-big main,html.vis-big footer{zoom:1.25}
+html.vis-big main,html.vis-big footer{overflow-wrap:break-word}
+html.vis-big .hero h1{font-size:clamp(40px,5vw,72px)}
+html.vis-big .cta li,html.vis-big .poster,html.vis-big .art{overflow-wrap:anywhere}
+html.vis-big .poster .pn{font-size:clamp(30px,3.4vw,48px)}
+@media(max-width:1100px){html.vis-big .talks article:has(.poster),html.vis-big .talks article:has(.side45){display:block}html.vis-big .photo.poster,html.vis-big .photo.side45{margin-bottom:16px;max-width:420px}}
+html.vis-big .links a{font-size:17px}
+/* high contrast: pure white ground, black text, underlined links, dark bands pure black */
+html.vis-hc{--milk:#fff;--bg:#fff;--ink:#000;--mute:#1a1a1a;--goldtxt:#4d3910;--navy:#00153a;--rule:#5a5a5a;--tint:#fff}
+html.vis-hc body,html.vis-hc .hero,html.vis-hc .band.alt,html.vis-hc nav{background:#fff!important}
+html.vis-hc nav{backdrop-filter:none;border-bottom:2px solid #000}
+html.vis-hc .art p,html.vis-hc .art .howto,html.vis-hc .art blockquote.pos,html.vis-hc .flow .st,html.vis-hc .tbl,html.vis-hc .ideas p,html.vis-hc .topics .s,html.vis-hc .topics li.soon .t{color:#000!important}
+html.vis-hc .art .howto,html.vis-hc .art blockquote.pos,html.vis-hc .tbl tbody tr:nth-child(even) td{background:#fff!important}
+html.vis-hc .art .howto,html.vis-hc .art blockquote.pos{border:2px solid #000;border-left-width:6px}
+html.vis-hc .flow .st{border-color:#000}
+html.vis-hc main a:not(.btn),html.vis-hc footer a{text-decoration:underline!important;text-decoration-color:currentColor!important;text-decoration-thickness:2px!important}
+html.vis-hc .topics li>a .s{color:#00153a}
+html.vis-hc .band.dark,html.vis-hc .cta,html.vis-hc footer,html.vis-hc .listen,html.vis-hc .photo.poster{background:#000!important}
+html.vis-hc .band.dark *,html.vis-hc .cta *,html.vis-hc footer *,html.vis-hc .listen *,html.vis-hc .poster *{color:#fff!important}
+html.vis-hc .band.dark .list3>div::before,html.vis-hc .poster .pn,html.vis-hc .poster .pm,html.vis-hc .listen figcaption{color:#f0d090!important}
+html.vis-hc .cta .btn.main,html.vis-hc .cta a.btn.main{background:#fff!important;border-color:#fff!important;color:#000!important}
+html.vis-hc .cta .btn.main *{color:#000!important}
+html.vis-hc .cta .btn:not(.main){border:2px solid #fff!important}
+html.vis-hc .btn{border-width:2px}
+html.vis-hc .xedu,html.vis-hc .hero .edu{border-color:#000;background:#fff}
+html.vis-hc .share a,html.vis-hc .share button{border:2px solid #000}
+html.vis-hc .lang,html.vis-hc .burger,html.vis-hc .vis-btn{border-width:2px}
+@media(forced-colors:active){.vis-panel button[aria-pressed=true]{border-width:4px}}
 </style><style>
 .art{max-width:720px;margin:0 auto;padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(48px,6vw,96px)}
 .art .crumb{font:600 12px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--goldtxt);text-decoration:none}
@@ -365,6 +420,7 @@ html{scroll-padding-top:80px}
 </style></head>
 <body>
 <nav aria-label="Меню">
+<a class="skip" href="#main"><span lang="uk">Перейти до змісту</span></a>
 <div class="wrap">
 <a class="who" href="/#top"><span lang="uk">Сергій Герасимчук</span></a>
 <div class="links" id="menu">
@@ -376,13 +432,29 @@ html{scroll-padding-top:80px}
 <a href="/#path"><span lang="uk">Кар'єра</span></a>
 <a href="/#contact"><span lang="uk">Контакти</span></a></div>
 <div class="tools"><a class="xedu" href="/studentam/">EDU<span class="vh" lang="uk"> — матеріали для студентів</span></a>
+<div class="vis"><button aria-controls="vis-panel" aria-expanded="false" class="vis-btn" title="Для людей зі слабким зором / Low vision" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="vh" lang="uk">Для людей зі слабким зором</span></button>
+<div aria-labelledby="vis-h" class="vis-panel" hidden="" id="vis-panel" role="group">
+<p class="vis-h" id="vis-h"><span lang="uk">Зручне читання</span></p>
+<button aria-pressed="false" data-vis="big" type="button"><b aria-hidden="true">A+</b><span lang="uk">Більший текст</span></button>
+<button aria-pressed="false" data-vis="hc" type="button"><b aria-hidden="true"><svg height="22" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="2"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg></b><span lang="uk">Висока контрастність</span></button>
+<button class="vis-reset" data-vis="reset" type="button"><span lang="uk">Скинути налаштування</span></button>
+</div></div>
 <div aria-label="Мова / Language" class="lang" role="group"><a aria-current="true" href="/studentam/" hreflang="uk">UA</a><a aria-current="false" href="/en/" hreflang="en">EN</a></div></div>
 <button aria-controls="menu" aria-expanded="false" class="burger" type="button"><i></i><span class="vh" lang="uk">Меню</span></button>
 <script>(function(){var b=document.querySelector('nav .burger'),w=b.parentNode,m=document.getElementById('menu');function set(o){w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
 b.addEventListener('click',function(){set(!w.classList.contains('open'))});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}})})();</script>
 </div>
-</nav><main><article class="art"><a class="crumb" href="/#about">Сергій Герасимчук · Викладання</a>
+<script>(function(){var r=document.documentElement,w=document.querySelector('nav .vis');if(!w)return;var b=w.querySelector('.vis-btn'),p=w.querySelector('.vis-panel'),k={big:'vis-big',hc:'vis-hc'};
+function sync(){for(var x of p.querySelectorAll('[data-vis]'))if(k[x.dataset.vis])x.setAttribute('aria-pressed',r.classList.contains(k[x.dataset.vis]))}
+function save(){try{localStorage.setItem('sh-vis',JSON.stringify({big:r.classList.contains('vis-big'),hc:r.classList.contains('vis-hc')}))}catch(e){}}
+function open(o){p.hidden=!o;b.setAttribute('aria-expanded',o);if(o)sync()}
+b.addEventListener('click',function(){open(p.hidden)});
+p.addEventListener('click',function(e){var x=e.target.closest('[data-vis]');if(!x)return;var v=x.dataset.vis;
+if(v==='reset'){r.classList.remove('vis-big','vis-hc');try{localStorage.setItem('sh-vis','{"big":false,"hc":false}')}catch(e){}}else{r.classList.toggle(k[v]);save()}sync()});
+document.addEventListener('click',function(e){if(!p.hidden&&!w.contains(e.target))open(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){open(false);b.focus()}});sync()})();</script>
+</nav><main id="main"><article class="art"><a class="crumb" href="/#about">Сергій Герасимчук · Викладання</a>
 <h1>Цивільний процес: матеріали для студентів</h1>
 <p class="lead">Короткі пам'ятки до тем курсу «Цивільний процес»: схема, таблиця, норми ЦПК і типові помилки. Для студентів-правників будь-якого університету. Вони допомагають повторити тему перед заняттям або іспитом і стануть у пригоді на практиці.</p>
 <div class="howto"><b>Як користуватися.</b> Кожна пам'ятка побудована однаково: суть теми одним абзацом, схема, таблиця, типові помилки, норми з посиланнями на чинну редакцію ЦПК. Пам'ятка не замінює лекцію, підручник і текст кодексу.</div>
@@ -427,15 +499,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList
 <p class="end">Матеріали відповідають чинній редакції ЦПК станом на дату, вказану в кожній пам'ятці. Це загальна правова інформація для навчання, а не юридична консультація; погляди автора особисті. © Сергій Герасимчук, 2026. Усі права захищені. Матеріали можна вільно використовувати для навчання з обов'язковим посиланням на автора і на сторінку serhiiherasymchuk.com/studentam. Розміщення на інших сайтах, у збірниках, курсах чи інших виданнях — лише з письмового дозволу автора.</p>
 <a class="back" href="/">← На головну</a>
 </article></main>
-
-
-
-
-
-
-
-
-
 
 <footer class="band" style="padding-block:28px">
 <div class="wrap">
