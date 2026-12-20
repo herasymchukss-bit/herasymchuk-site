@@ -100,11 +100,13 @@
       box.innerHTML =
         '<div class="tz-slot-h"><span class="tz-num">' + (i + 1) + '</span>' +
         '<span><b>' + esc(s.name) + '</b> — ' + esc(s.what) + '<br><span class="tz-norm">' + esc(s.norm) + ' ЦПК</span></span></div>' +
-        '<button type="button" class="tz-drop" aria-label="Гніздо: ' + esc(s.what) + '"><span class="tz-empty">Порожнє гніздо — натисніть, щоб обрати деталь</span></button>' +
+        '<div class="tz-dropw"><button type="button" class="tz-drop" aria-label="Гніздо: ' + esc(s.what) + '"><span class="tz-empty">Порожнє гніздо — натисніть, щоб обрати деталь</span></button>' +
+        '<button type="button" class="tz-x" hidden aria-label="Зняти деталь із гнізда «' + esc(s.name) + '»" title="Зняти деталь">×</button></div>' +
         '<div class="tz-pick" hidden></div>' +
         '<div class="tz-fb" hidden></div>' +
         '<button type="button" class="tz-hint">Підказка (−2)</button>';
       var drop = box.querySelector('.tz-drop');
+      box.querySelector('.tz-x').addEventListener('click', function () { unplace(s.id); drop.focus(); say('Деталь повернуто на склад.'); });
       drop.addEventListener('click', function () { onSlotClick(s.id); });
       drop.addEventListener('dragover', function (e) { if (!S.locked[s.id]) { e.preventDefault(); box.classList.add('tz-over'); } });
       drop.addEventListener('dragleave', function () { box.classList.remove('tz-over'); });
@@ -141,10 +143,19 @@
       S.sel = S.sel === pid ? null : pid; render();
       if (S.sel) say('Деталь обрано. Тепер оберіть гніздо.');
     }
+    /* Зняти деталь із гнізда хрестиком: вона повертається на склад, червона позначка зникає. */
+    function unplace(sid) {
+      if (S.locked[sid] || !S.placed[sid]) return;
+      delete S.placed[sid];
+      var box = slotEls[sid], fb = box.querySelector('.tz-fb');
+      box.classList.remove('tz-bad');
+      if (!fb.classList.contains('tz-fb-hint')) fb.hidden = true;
+      render();
+    }
     function onSlotClick(sid) {
       if (S.locked[sid]) return;
       if (S.sel) { place(S.sel, sid); return; }
-      if (S.placed[sid]) { delete S.placed[sid]; render(); return; }
+      if (S.placed[sid]) { unplace(sid); return; }
       togglePicker(sid);
     }
     function togglePicker(sid) {
@@ -196,9 +207,10 @@
     function render() {
       sc.slots.forEach(function (s) {
         var box = slotEls[s.id], drop = box.querySelector('.tz-drop'), pid = S.placed[s.id];
-        drop.innerHTML = pid ? '<span class="tz-in">' + esc(partById[pid].text) + '</span>' + (S.locked[s.id] ? '' : '<span class="tz-x" aria-hidden="true">×</span>')
+        drop.innerHTML = pid ? '<span class="tz-in">' + esc(partById[pid].text) + '</span>' + ''
                              : '<span class="tz-empty">' + (S.sel ? 'Поставити сюди' : 'Порожнє гніздо — натисніть, щоб обрати деталь') + '</span>';
         box.classList.toggle('tz-filled', !!pid);
+        box.querySelector('.tz-x').hidden = !pid || !!S.locked[s.id];
         box.classList.toggle('tz-ok', !!S.locked[s.id]);
         box.classList.toggle('tz-target', !!S.sel && !S.locked[s.id]);
         var g = shipWrap.querySelector('[data-ship="' + s.ship + '"]');

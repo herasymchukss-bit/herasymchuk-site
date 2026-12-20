@@ -48,7 +48,9 @@
 .tz-ok .tz-drop{border-color:var(--tz-ok);background:var(--tz-okbg);cursor:default}
 .tz-bad .tz-drop{border-color:var(--tz-bad);background:var(--tz-badbg)}
 .tz-empty{color:var(--tz-mute);font-style:italic}
-.tz-x{position:absolute;right:.5rem;top:.35rem;font-size:1.2rem;color:var(--tz-mute)}
+.tz-dropw{position:relative}.tz-dropw .tz-drop{padding-right:3.2rem}
+.tz-x{position:absolute;right:.35rem;top:.85rem;width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--tz-rule);border-radius:50%;background:#fff;color:var(--tz-navy);font:600 1.4rem/1 Inter,sans-serif;cursor:pointer;padding:0}
+.tz-x:hover{border-color:var(--tz-navy)}.tz-bad .tz-x{border-color:var(--tz-bad);color:var(--tz-bad)}.tz-x[hidden]{display:none}
 .tz-hint{border:0;background:none;color:var(--tz-goldtxt);font:inherit;font-size:.82rem;cursor:pointer;padding:.2rem 0;text-decoration:underline}
 .tz-hint:disabled{color:var(--tz-mute);text-decoration:none;cursor:default}
 .tz-fb{font-size:.88rem;padding:.45rem .6rem;border-radius:3px;margin:.2rem 0}
