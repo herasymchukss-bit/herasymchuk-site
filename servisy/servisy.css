@@ -1,0 +1,5 @@
+.sv{list-style:none;padding:0;margin:1.5rem 0;display:grid;gap:.9rem}
+.sv a{display:block;padding:1.1rem 1.2rem;border:1px solid #d9d3c4;border-left:4px solid #C5A56A;border-radius:4px;background:#fff;color:inherit;text-decoration:none}
+.sv a:hover,.sv a:focus-visible{border-color:#091A2E}
+.sv b{display:block;font-size:1.15rem;margin-bottom:.25rem;color:#091A2E}
+.sv span{color:#4a4a4a}
