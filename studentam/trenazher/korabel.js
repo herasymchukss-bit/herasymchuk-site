@@ -34,6 +34,7 @@
     var $ = function (c) { return root.querySelector(c); };
     var pinsBox = $('.kb-pins'), panel = $('.kb-panel'), cards = $('.kb-cards'), hint = $('.kb-hint'), fin = $('.kb-final'), store = $('.kb-store');
     (function () { var sv = $('.kb-ship svg'), g = d.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'kb-hull'); Array.prototype.slice.call(sv.children, 1).forEach(function (n) { if (n.getAttribute('data-s') !== 'prychal') g.appendChild(n); }); sv.appendChild(g); var top = sv.children[0].cloneNode(); top.setAttribute('class', 'kb-seatop'); sv.appendChild(top); })();
+    var dock = d.createElement('div'); dock.className = 'kb-dock'; root.appendChild(dock);
     var sinkBox = d.createElement('div'); sinkBox.className = 'kb-sunk'; sinkBox.hidden = true; $('.kb-ship').appendChild(sinkBox);
     function sink(nBad) {
       var ship = $('.kb-ship'); ship.classList.remove('kb-sink'); void ship.offsetWidth; ship.classList.add('kb-sink');
@@ -114,6 +115,13 @@
           (p && !st ? ' <button type="button" class="tz-btn tz-primary kb-hint-btn" data-a="one">Перевірити «' + esc(s.name) + '»</button>' : '');
         cards.innerHTML = left.map(function (id) { return '<button type="button" draggable="true" data-c="' + id + '">' + esc(pById[id].text) + '</button>'; }).join('');
       }
+      var nPut = Object.keys(S.put).length;
+      dock.hidden = done;
+      dock.innerHTML = '<span class="kb-dock-s">' + okCount() + '/' + total + '</span>' +
+        (p && !st ? '<button type="button" class="tz-btn tz-primary" data-a="one">Перевірити «' + esc(s.name) + '»</button>'
+          : nPut === total && unchecked ? '<button type="button" class="tz-btn tz-primary" data-a="check">Спустити на воду</button>'
+          : st === 'ok' || st === 'bad' ? '<button type="button" class="tz-btn" data-a="next">Наступне гніздо →</button>'
+          : '<button type="button" class="tz-btn" data-a="store">До складу деталей</button>');
       store.classList.toggle('kb-done', done);
       score(); final(done);
     }
@@ -132,16 +140,44 @@
       sc.assemble.forEach(function (a) {
         if (a.title) { html += '<h4>' + esc(sc.documentTitle).replace(/\n/g, '<br>') + '</h4>'; return; }
         if (a.text) { html += '<p>' + esc(a.text) + '</p>'; return; }
-        html += '<p' + (a.strong ? ' class="kb-ask"' : '') + '>' + (a.label ? '<b>' + esc(a.label) + ':</b> ' : '') + esc(pById[S.put[a.slot]].text) + '</p>';
+        html += '<p' + (a.strong ? ' class="kb-ask"' : '') + '>' + (a.label ? '<b>' + esc(a.label) + ':</b> ' : '') + esc(pById[S.put[a.slot]].doc || pById[S.put[a.slot]].text).replace(/\n/g, '<br>') + '</p>';
       });
       fin.innerHTML = '<h3 class="kb-h2">Ось як виглядає складений документ</h3><div class="kb-doc"><p class="kb-mark">Навчальний приклад, не для подання до суду. Справа вигадана.</p>' + html +
         '<div class="kb-sg"><span>' + esc(sc.signDate || '') + '</span><span class="kb-hand">' + esc(sc.signName || '') + '</span><span>Підпис позивача</span></div></div>' +
         (sc.storm && sc.storm.length ? '<section class="kb-storm"><h3 class="kb-h2">Шторм: захистіть позов</h3><p>Відповідач подав відзив. Оберіть найкращу відповідь на кожне заперечення. Перша спроба — 10 балів, друга — 5.</p>' +
           sc.storm.map(function (it, i) { return '<fieldset class="tz-q" data-q="' + i + '"><legend>' + (i + 1) + '. ' + esc(it.q) + '</legend>' + shuffle(it.options.map(function (o, j) { return j; })).map(function (j) { return '<button type="button" class="tz-opt" data-o="' + j + '">' + esc(it.options[j].t) + '</button>'; }).join('') + '<div class="tz-fb" hidden></div></fieldset>'; }).join('') +
           '<p class="tz-total" aria-live="polite"></p></section>' : '') +
+        (sc.twists && sc.twists.length ? '<section class="kb-twist"><h3 class="kb-h2">Один факт змінився</h3><div class="kb-tw"></div></section>' : '') +
         '<h3 class="kb-h2">Питання для обговорення на занятті</h3><ol class="kb-q">' + (sc.discussion || []).map(function (q) { return '<li>' + esc(q.q) + '</li>'; }).join('') + '</ol>' +
         '<p class="tz-small">Судовий збір для будь-якої суми — у вкладці <a href="#zbir">«Судовий збір»</a>. Норми звірено ' + esc(sc.checkedAt) + ': ' + esc(sc.sources) + '.</p>' +
         '<div class="kb-bar"><button type="button" class="tz-btn" data-a="again">Зібрати ще раз</button></div>';
+      S.tw = 0; twist();
+    }
+    /* «Один факт змінився»: студент обирає, яку деталь замінити, а потім — нову деталь. */
+    function twist() {
+      var box = fin.querySelector('.kb-tw'); if (!box) return;
+      var T = sc.twists[S.tw % sc.twists.length];
+      box.innerHTML = '<p class="kb-tw-f"><b>Новий факт:</b> ' + esc(T.fact) + '</p><p>Яку деталь корабля тепер треба замінити?</p><div class="kb-tw-s">' +
+        slots.map(function (x) { return '<button type="button" class="tz-btn" data-tw-s="' + x.id + '">' + esc(x.name) + '</button>'; }).join('') + '</div><div class="tz-fb" hidden></div><div class="kb-tw-o"></div>';
+    }
+    function twSlot(b) {
+      var T = sc.twists[S.tw % sc.twists.length], box = fin.querySelector('.kb-tw'), fb = box.querySelector('.tz-fb'), sid = b.getAttribute('data-tw-s');
+      if (box.querySelector('.kb-tw-o').innerHTML) return;
+      if (sid !== T.slot) { b.disabled = true; b.classList.add('tz-opt-bad'); fb.hidden = false; fb.className = 'tz-fb tz-fb-bad'; fb.innerHTML = esc((T.miss && T.miss[sid]) || 'Ця деталь від нового факту не залежить. Шукайте, яку вимогу кодексу він зачіпає.'); return; }
+      b.classList.add('kb-tw-on'); fb.hidden = false; fb.className = 'tz-fb tz-fb-ok'; fb.innerHTML = '<b>Так, ' + esc(byId[sid].name.toLowerCase()) + '.</b> Оберіть нову деталь:';
+      box.querySelectorAll('[data-tw-s]').forEach(function (x) { x.disabled = true; });
+      box.querySelector('.kb-tw-o').innerHTML = '<fieldset class="tz-q"><legend>' + esc(byId[sid].name) + ': ' + esc(byId[sid].what.toLowerCase()) + '</legend>' + shuffle(T.options.map(function (o, j) { return j; })).map(function (j) { return '<button type="button" class="tz-opt" data-tw-o="' + j + '">' + esc(T.options[j].t) + '</button>'; }).join('') + '<div class="tz-fb" hidden></div></fieldset>';
+      var f = box.querySelector('[data-tw-o]'); if (f) f.focus({ preventScroll: true });
+    }
+    function twOpt(b) {
+      var T = sc.twists[S.tw % sc.twists.length], o = T.options[+b.getAttribute('data-tw-o')], fs = b.closest('fieldset'), fb = fs.querySelector('.tz-fb');
+      if (fs.classList.contains('done')) return;
+      fb.hidden = false;
+      if (o.ok) {
+        fs.classList.add('done'); b.classList.add('tz-opt-ok');
+        fb.className = 'tz-fb tz-fb-ok'; fb.innerHTML = '<b>Корабель знову на плаву.</b> ' + esc(T.why) + (T.links ? ' <span class="tz-links">' + links(T.links) + '</span>' : '') +
+          (sc.twists.length > 1 ? ' <button type="button" class="tz-btn" data-tw-next>Ще один факт</button>' : '');
+      } else { b.disabled = true; b.classList.add('tz-opt-bad'); fb.className = 'tz-fb tz-fb-bad'; fb.innerHTML = esc(o.why || 'Ця деталь не враховує нового факту.'); }
     }
     function stormClick(fs, j) {
       var i = +fs.getAttribute('data-q'), it = sc.storm[i], b = fs.querySelector('[data-o="' + j + '"]'), fb = fs.querySelector('.tz-fb');
@@ -166,6 +202,9 @@
       var t = e.target.closest('button'); if (!t || !root.contains(t)) return;
       if (t.hasAttribute('data-p')) { S.cur = t.getAttribute('data-p'); draw(); return; }
       if (t.hasAttribute('data-c')) { place(t.getAttribute('data-c'), S.cur); return; }
+      if (t.hasAttribute('data-tw-s')) { twSlot(t); return; }
+      if (t.hasAttribute('data-tw-o')) { twOpt(t); return; }
+      if (t.hasAttribute('data-tw-next')) { S.tw++; twist(); var f = fin.querySelector('.kb-twist'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       if (t.hasAttribute('data-o')) { stormClick(t.closest('fieldset'), +t.getAttribute('data-o')); return; }
       var a = t.getAttribute('data-a');
       if (a === 'check') check();

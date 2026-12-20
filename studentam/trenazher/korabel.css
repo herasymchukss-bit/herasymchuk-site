@@ -103,3 +103,20 @@
 .ks .tz-opt.tz-opt-bad{border:1px solid #c01f2b;background:#fbecea;color:#7a1018;text-decoration:line-through;opacity:1}
 .ks .tz-fb-ok{color:#5c4720}.ks .tz-fb-bad{color:#8c1520}
 .ks a{color:#091A2E}
+/* Телефон: кнопка перевірки завжди під рукою */
+.kb-dock{display:none}
+@media (max-width:860px){
+  .kb-dock{display:flex;position:sticky;bottom:0;z-index:6;gap:.6rem;align-items:center;justify-content:space-between;padding:.55rem .8rem calc(.55rem + env(safe-area-inset-bottom));background:rgba(9,26,46,.96);border-top:2px solid #C5A56A;margin-top:1rem}
+  .kb-dock[hidden]{display:none}
+  .kb-dock .tz-btn{flex:1;min-height:44px}
+  .kb-dock-s{color:#D4AF5A;font:700 .95rem Inter,system-ui,sans-serif;white-space:nowrap}
+}
+.kb-twist{margin:2rem 0;padding:1.2rem 1.25rem;background:#fff;border:1px solid #E1DDD3;border-top:3px solid #C5A56A;box-shadow:0 10px 28px rgba(9,26,46,.06)}
+.kb-tw-f{font:400 1.05rem/1.55 "Source Serif 4",Georgia,serif;background:#f7f0df;padding:.7rem .9rem;border-left:3px solid #C5A56A}
+.kb-tw-s{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.kb-tw-s .tz-btn{min-height:44px}
+.kb-tw-s .tz-opt-bad{border-color:#c01f2b;color:#8c1520;text-decoration:line-through}
+.kb-tw-s .kb-tw-on{background:#C5A56A;border-color:#7a5e2b;color:#091A2E}
+.kb-tw-o .tz-opt.tz-opt-ok{border-color:#7a5e2b;background:#f7f0df}
+.kb-tw-o .tz-opt.tz-opt-bad{border-color:#c01f2b;background:#fbecea;text-decoration:line-through}
+.kb-tw [data-tw-next]{margin-top:.6rem;display:block}

@@ -199,3 +199,5 @@ a.km-st-t:hover{text-decoration:underline}
 .km-end .km-st-t{font-size:.9rem;color:var(--tz-mute)}
 .km-end>.km-st-n::before{right:60%;background:linear-gradient(90deg,var(--tz-navy),transparent)}
 @media (max-width:600px){.km-track ol{grid-auto-columns:13.5rem}}
+.tz #zb-sum{font:inherit;font-size:16px;padding:.45rem .5rem;border:1px solid #b9c0cb;border-radius:3px;background:#fff;width:100%;box-sizing:border-box}
+.tz select,.tz #zb-sum{min-height:44px}
