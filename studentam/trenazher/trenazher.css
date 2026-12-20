@@ -199,8 +199,8 @@ a.km-st-t:hover{text-decoration:underline}
 .km-end .km-st-t{font-size:.9rem;color:var(--tz-mute)}
 .km-end>.km-st-n::before{right:60%;background:linear-gradient(90deg,var(--tz-navy),transparent)}
 @media (max-width:600px){.km-track ol{grid-auto-columns:13.5rem}}
-.tz #zb-sum{font:inherit;font-size:16px;padding:.45rem .5rem;border:1px solid #b9c0cb;border-radius:3px;background:#fff;width:100%;box-sizing:border-box}
-.tz select,.tz #zb-sum{min-height:44px}
+.tz #zb-sum,.tz .zb-num{font:inherit;font-size:16px;padding:.45rem .5rem;border:1px solid #b9c0cb;border-radius:3px;background:#fff;width:100%;box-sizing:border-box}
+.tz select,.tz #zb-sum,.tz .zb-num{min-height:44px}
 .km-more{margin:.3rem 0 0;border:1px solid var(--tz-rule);background:#fff;color:var(--tz-navy);font:600 .8rem Inter,system-ui,sans-serif;padding:.35rem .7rem;border-radius:999px;cursor:pointer;min-height:36px}
 .km-more:hover{border-color:var(--tz-gold)}
 /* Розвилки на карті */
@@ -257,3 +257,25 @@ a.km-st-t:hover{text-decoration:underline}
 .tz .sk-nf{color:#5a6372}
 .tz .sk-src{margin:.6rem 0 0}
 .tz .sk-out{margin-top:.6rem;overflow-wrap:anywhere}
+/* --- Судовий збір: режими, вимоги покроково (20.12.2026) --- */
+.tz .zb-modes{display:flex;flex-wrap:wrap;gap:.5rem}
+.tz .zb-mode{display:flex!important;align-items:center;gap:.4rem;flex:1 1 14rem;min-height:44px;padding:.4rem .8rem;border:1px solid var(--tz-navy);border-radius:3px;font-weight:600;color:var(--tz-navy);cursor:pointer;background:#fff}
+.tz .zb-mode:has(input:checked){background:var(--tz-navy);color:#fff}
+.tz .zb-items{display:grid;gap:.6rem}
+.tz .zb-item{position:relative;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:end;padding:.7rem 2.6rem .5rem .8rem;background:var(--tz-tint);border-left:3px solid var(--tz-gold);border-radius:3px}
+.tz .zb-item label{display:grid;gap:.2rem;font-size:.88rem;flex:1 1 12rem;min-width:0}
+.tz .zb-item .zb-it-t{flex:2 1 18rem}
+.tz .zb-item .tz-chk{flex:0 1 auto;display:flex!important}
+.tz .zb-it-why{flex:1 1 100%;margin:0}
+.tz .zb-del{position:absolute;top:.3rem;right:.3rem;width:44px;height:44px;border:0;background:none;font-size:1.5rem;line-height:1;color:var(--tz-mute);cursor:pointer}
+.tz .zb-del:hover{color:var(--tz-bad)}
+.tz .zb-add{min-height:44px;padding:.5rem 1rem;border:1px solid var(--tz-gold);background:#fff;color:var(--tz-navy);font:600 .95rem Inter,system-ui,sans-serif;border-radius:3px;cursor:pointer}
+.tz .zb-add:hover{background:var(--tz-okbg)}
+.tz .zb-credit .tz-small{font-size:.8rem}
+.tz .zb-el{padding:.4rem .6rem;background:var(--tz-okbg);border-radius:3px}
+.tz .zb-alt{margin:.1rem 0 .4rem;color:var(--tz-goldtxt);font-weight:600}
+.tz .zb-many p{margin:0}
+.tz .zb-item .tz-chk[hidden],.tz .zb-mode[hidden]{display:none!important}
+.tz .zb-it-why,.art .tz p.zb-it-why{font:.82rem/1.4 Inter,system-ui,sans-serif;color:var(--tz-mute);margin:0}
+.tz .zb-alt,.art .tz p.zb-alt{font:600 1rem/1.4 Inter,system-ui,sans-serif;color:var(--tz-goldtxt);margin:.1rem 0 .5rem}
+.tz .tz-zbir label.zb-credit,.tz .tz-zbir label.zb-free{flex:1 1 100%}
