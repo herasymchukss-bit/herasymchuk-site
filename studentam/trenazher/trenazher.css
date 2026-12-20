@@ -217,3 +217,31 @@ a.km-st-t:hover{text-decoration:underline}
 .km-fl-end .km-fl-d{background:var(--tz-navy);border-color:var(--tz-navy)}
 .km-fl-q{border:0;padding:0;margin:0 0 .6rem}.km-fl-q legend{font-weight:600;margin-bottom:.4rem}
 @media (prefers-reduced-motion:reduce){.km-fl,.km-fl-s{animation:none}}
+
+/* Перевірка підсудності (20.12.2026) */
+.tz .ps-q{border:0;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;gap:.35rem}
+.tz .ps-q[hidden]{display:none}
+.tz .ps-q legend{font-weight:600;color:var(--tz-navy);margin-bottom:.4rem;padding:0}
+.tz .ps-q .tz-chk{align-items:flex-start;min-height:36px}
+.tz .ps-out{border-top:1px solid var(--tz-rule);padding-top:.6rem}
+.tz .ps-excl{color:var(--tz-bad);font-weight:600;margin:.2rem 0}
+.tz .ps-lead{margin:.4rem 0 .2rem;font-weight:600}
+.tz .ps-list{margin:.2rem 0 .6rem;padding-left:1.2rem}
+.tz .ps-list li{margin-bottom:.4rem}
+.tz .ps-n{color:var(--tz-mute);font-size:.92em;white-space:nowrap}
+/* 3 % і інфляційні (20.12.2026) */
+.tz .in-h{margin:.8rem 0 .1rem;font-weight:600;color:var(--tz-navy)}
+.tz .in-form input[type=date],.tz .in-form input.in-sum,.tz .in-form input.in-rate{font:inherit;font-size:16px;padding:.45rem .5rem;border:1px solid #b9c0cb;border-radius:3px;background:#fff;width:100%;box-sizing:border-box;min-height:44px}
+/* Чек-лист документа (20.12.2026) */
+.tz .ck-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .8rem}
+.tz .ck-tabs button{flex:1 1 auto;min-height:44px;padding:.5rem .8rem;border:1px solid var(--tz-navy);background:#fff;color:var(--tz-navy);font:600 .95rem Inter,system-ui,sans-serif;border-radius:3px;cursor:pointer}
+.tz .ck-tabs button[aria-selected=true]{background:var(--tz-navy);color:#fff}
+.tz .ck-list{list-style:none;margin:0;padding:0;counter-reset:ck}
+.tz .ck-list li{border-bottom:1px solid var(--tz-rule);padding:.45rem 0}
+.tz .ck-list .tz-chk{align-items:flex-start}
+.tz .ck-list input{margin-top:.3rem;width:20px;height:20px;flex:none}
+.tz .ck-list input:checked+span{color:var(--tz-mute)}
+.tz .ck-prog{font-weight:600;color:var(--tz-navy);margin:0 0 .4rem}
+.tz .ck-prog.ck-ok{color:var(--tz-ok)}
+.tz .ck-act button{min-height:44px;padding:.5rem 1rem;border:1px solid var(--tz-gold);background:transparent;color:var(--tz-navy);font:600 .9rem Inter,sans-serif;border-radius:3px;cursor:pointer}
+@media print{.tz .ck-tabs,.tz .ck-act,.tz-badge{display:none}.tz .ck-list input{-webkit-print-color-adjust:exact}}
