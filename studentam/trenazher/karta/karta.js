@@ -26,6 +26,14 @@
     opt = opt || {};
     var tools = opt.tools || {};
     var blocks = parse(K.data);
+    /* Позовне провадження — один кружечок на лінії: його етапи стають станціями одного відрізка (задум автора 20.12.2026). */
+    (function () {
+      var idx = []; blocks.forEach(function (b, i) { if (/^Позовне провадження|^Підготовче провадження|^Розгляд справи по суті|^Судові рішення|^Паралельні механізми позовного/.test(b.t)) idx.push(i); });
+      if (idx.length < 2) return;
+      var kids = idx.map(function (i) { var b = blocks[i]; return { t: b.t.replace(/^Позовне провадження:\s*/, '').replace(/^./, function (c) { return c.toUpperCase(); }), a: b.a, m: /^Паралельні/.test(b.t) ? 'par' : '', desc: b.desc, kids: b.kids }; });
+      var big = { t: 'Позовне провадження', a: blocks[idx[0]].a, m: '', desc: 'Від позову до рішення: заява, відкриття, підготовче провадження, розгляд по суті, рішення. Паралельно — заочний розгляд і подібні механізми.', kids: kids };
+      blocks.splice(idx[0], idx.length, big);
+    })();
     /* Індекс для пошуку статей, яких немає на карті окремо. */
     var arts = [], chaps = [], kc = 0;
     (function walk(list, parent) { list.forEach(function (n) {
@@ -79,6 +87,7 @@
       '<nav class="km-line" aria-label="Відрізок кодексу"><ol>' + blocks.map(function (b, i) {
         return '<li><button type="button" data-b="' + i + '"><span class="km-dot">' + (i + 1) + '</span><span class="km-lbl">' + esc(b.t) + '</span></button></li>';
       }).join('') + '</ol></nav>' +
+      '<div class="km-seg" hidden aria-live="polite"></div>' +
       '<div class="km-tools"><button type="button" class="tz-btn km-all">Розгорнути все</button><button type="button" class="tz-btn km-none">Згорнути все</button>' +
       '<label class="km-find">Пошук статті або слова <input type="search" placeholder="напр. 185 або медіація" inputmode="search"></label></div>' +
       '<ol class="km-blocks">' + blocks.map(function (b, i) {
@@ -88,12 +97,42 @@
       '<p class="km-none-found tz-small" hidden>Нічого не знайдено.</p>' +
       '<p class="tz-small">Показано ключові статті кожної глави; повний текст — за посиланням «Відкрити в чинному тексті ЦПК». Карта — навчальна схема, не офіційний текст.</p>';
 
-    var line = root.querySelectorAll('.km-line button'), bl = root.querySelectorAll('.km-block');
+    var line = root.querySelectorAll('.km-line button'), bl = root.querySelectorAll('.km-block'), seg = root.querySelector('.km-seg');
+    /* Відрізок провадження: етапи — станції на лінії, статті відгалужуються вгору й униз. */
+    function artLi(n) {
+      var num = n.t.match(/^([\d\-–]+)\.\s*(.*)$/);
+      return '<li' + (n.m ? ' class="km-m-' + esc(n.m.split(':')[0]) + '"' : '') + '><a href="' + esc(url(n.a)) + '" target="_blank" rel="noopener">' + (num ? '<b>ст. ' + esc(num[1]) + '</b> ' + esc(num[2]) : esc(n.t)) + '</a>' + badges(n.m) + '</li>';
+    }
+    function stationArts(g) {
+      return g.kids.map(function (k) { return k.kids.length ? '<li class="km-sub">' + esc(k.t) + '</li>' + stationArts(k) : (/^[\d\-–]+\./.test(k.t) ? artLi(k) : '<li class="km-sub"><a href="' + esc(url(k.a)) + '" target="_blank" rel="noopener">' + esc(k.t) + '</a>' + badges(k.m) + '</li>'); }).join('');
+    }
+    function showSeg(i) {
+      var b = blocks[i];
+      var st = b.kids.filter(function (k) { return k.kids.length || !/^[\d\-–]+\./.test(k.t); });
+      var loose = b.kids.filter(function (k) { return !k.kids.length && /^[\d\-–]+\./.test(k.t); });
+      if (loose.length) st = [{ t: 'Статті', a: b.a, m: '', kids: loose }].concat(st);
+      seg.innerHTML = '<div class="km-seg-h"><span class="km-dot">' + (i + 1) + '</span><div><h3 class="tz-h3">' + esc(b.t) + '</h3><p class="tz-small">' + esc(b.desc) + '</p></div>' +
+        '<button type="button" class="km-seg-x" aria-label="Згорнути відрізок">×</button></div>' +
+        '<div class="km-track" tabindex="0" aria-label="Етапи: прокрутіть убік"><ol>' + st.map(function (g, j) {
+          var kind = (g.m || '').split(':')[0];
+          return '<li class="km-st ' + (j % 2 ? 'km-dn' : 'km-up') + (kind ? ' km-m-' + esc(kind) : '') + '"><div class="km-st-a"><ul>' + (g.kids.length ? stationArts(g) : '') + '</ul></div>' +
+            '<div class="km-st-n"><span class="km-st-d" aria-hidden="true">' + (j + 1) + '</span><a class="km-st-t" href="' + esc(url(g.a)) + '" target="_blank" rel="noopener">' + esc(g.t) + '</a>' + badges(g.m) + (g.desc ? '<span class="km-st-s">' + esc(g.desc) + '</span>' : '') + '</div></li>';
+        }).join('') + '<li class="km-st km-end"><div class="km-st-a"></div><div class="km-st-n"><span class="km-st-d" aria-hidden="true"></span><span class="km-st-t">' + (i + 1 < blocks.length ? 'Далі: ' + esc(blocks[i + 1].t) : 'Кінець кодексу') + '</span></div></li></ol></div>';
+      seg.hidden = false;
+      seg.querySelectorAll('.km-st-a ul').forEach(function (ul) {
+        var li = ul.children; if (li.length <= 7) return;
+        for (var k = 6; k < li.length; k++) li[k].hidden = true;
+        var more = d.createElement('button'); more.type = 'button'; more.className = 'km-more'; more.textContent = 'Показати ще ' + (li.length - 6);
+        more.addEventListener('click', function () { for (var k = 6; k < li.length; k++) li[k].hidden = false; more.remove(); });
+        ul.after(more);
+      });
+      seg.querySelector('.km-seg-x').addEventListener('click', function () { seg.hidden = true; line.forEach(function (x) { x.classList.remove('km-on'); x.setAttribute('aria-current', 'false'); }); line[i].focus(); });
+    }
     function openBlock(i) {
       bl.forEach(function (x, j) { x.classList.toggle('km-on', j === i); });
       line.forEach(function (x, j) { x.classList.toggle('km-on', j === i); x.setAttribute('aria-current', j === i ? 'step' : 'false'); });
-      var det = bl[i].querySelector('details'); det.open = true;
-      bl[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showSeg(i);
+      seg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       line[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     }
     line.forEach(function (b) { b.addEventListener('click', function () { openBlock(+b.getAttribute('data-b')); }); });
