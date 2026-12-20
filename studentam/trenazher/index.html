@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Навчальні тренажери з цивільного процесу | Сергій Герасимчук</title>
+<meta name="description" content="Безкоштовні навчальні тренажери для студентів-юристів: карта ЦПК, позов як корабель із деталей, вибір способу захисту і калькулятор судового збору. Справи вигадані.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#091A2E">
+<meta name="color-scheme" content="light only">
+<link rel="canonical" href="https://serhiiherasymchuk.com/studentam/trenazher/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="trenazher.css">
+<link rel="stylesheet" href="korabel.css">
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/inter.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/playfair-display.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/source-serif-4.woff2) format('woff2')}
+html{scroll-padding-top:70px}
+body{margin:0;background:#F8F7F3;color:#20242B;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.site{border-bottom:1px solid #E1DDD3;background:#F8F7F3}
+.site div{max-width:1120px;margin:0 auto;padding:0 clamp(.8rem,3vw,2rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.2rem 1.2rem;min-height:62px}
+.brand{font:600 21px/1.2 "Playfair Display",Georgia,serif;color:#091A2E;text-decoration:none}
+.crumb{display:inline-flex;align-items:center;min-height:44px;font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a6d35;text-decoration:none}
+.crumb:hover{text-decoration:underline}
+.wrap{padding:1.2rem clamp(.8rem,3vw,2rem) 3rem}
+.intro{max-width:1120px;margin:0 auto 1rem}
+.intro h1{font:600 clamp(30px,4.6vw,46px)/1.12 "Playfair Display",Georgia,serif;color:#091A2E;margin:.6rem 0 .6rem}
+.intro p{font:400 18px/1.55 "Source Serif 4",Georgia,serif;margin:0;max-width:64ch}
+.tabs{max-width:1120px;margin:1rem auto 1.4rem;display:flex;flex-wrap:wrap;gap:.4rem;font:600 .95rem Inter,system-ui,sans-serif}
+.tabs a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:.6rem .8rem;border:1px solid #091A2E;color:#091A2E;text-decoration:none;border-radius:3px;background:#fff;min-height:44px}
+.tabs a:hover{border-color:#C5A56A}
+.tabs a[aria-current=page]{background:#091A2E;color:#fff}
+.tabs a:focus-visible,.crumb:focus-visible,.brand:focus-visible{outline:3px solid #091A2E;outline-offset:2px}
+footer{background:#091A2E;color:#e9e6dd;border-top:3px solid #C5A56A;padding:1.6rem clamp(.8rem,3vw,2rem) 2rem;font-size:.9rem}
+footer div{max-width:1120px;margin:0 auto}footer p{margin:0 0 .6rem;max-width:90ch}footer a{color:#fff}
+</style>
+</head>
+<body>
+<div class="site"><div><a class="brand" href="/">Сергій Герасимчук</a><a class="crumb" href="/studentam/">← Матеріали для студентів</a></div></div>
+<main class="wrap" id="main">
+<div class="intro">
+<h1>Навчальні тренажери з цивільного процесу</h1>
+<p>Зберіть позов як корабель, оберіть спосіб захисту, розберіть справжню постанову ВС, порахуйте судовий збір і знайдіть своє місце на карті ЦПК. Справи вигадані, усе працює у вашому браузері.</p>
+</div>
+<nav class="tabs" aria-label="Тренажери"><a href="#korabel">Корабель: позов</a><a href="#zakhyst">Як обрати спосіб захисту</a><a href="#konstruktor">Позов із рішення ВС</a><a href="#arhument">Конструктор аргументу</a><a href="#zbir">Судовий збір</a><a href="#karta">Карта ЦПК</a></nav>
+<section id="korabel" class="view"><div data-korabel="pozov-borg-rozpyska,vitryla-spozhyvach,zalyttia-kvartyry"></div></section>
+<section id="zakhyst" class="view" hidden><div data-sposib></div></section>
+<section id="konstruktor" class="view" hidden><div data-konstruktor></div></section>
+<section id="arhument" class="view" hidden><div data-arhument></div></section>
+<section id="zbir" class="view" hidden><div data-zbir></div></section>
+<section id="karta" class="view" hidden><div data-karta data-tool-korabel="#korabel" data-tool-sposib="#zakhyst" data-tool-zbir="#zbir"></div></section>
+<noscript><p>Тренажери працюють з увімкненим JavaScript.</p></noscript>
+</main>
+<footer><div>
+<p>Ідея і зміст: Сергій Герасимчук, к.ю.н., доцент. Безкоштовний навчальний ресурс на вигаданих ситуаціях. Навчальний приклад, не юридична консультація; результату в справжній справі тренажер не обіцяє.</p>
+<p>Відкриті навчальні матеріали автора для самостійного навчання. Не є освітньою програмою чи освітньою послугою, не дають документа про освіту чи сертифіката і не є юридичною консультацією.</p>
+<p id="checked"></p>
+<p>Усе працює у вашому браузері: тренажер нічого не зберігає і нікуди не надсилає, без cookies і лічильників.</p>
+<p>© Сергій Герасимчук, 2026. Вільно для навчання з посиланням на автора і serhiiherasymchuk.com/studentam; передрук на сайтах, у збірниках чи курсах — лише з письмового дозволу.</p>
+</div></footer>
+<script src="params.js"></script><script src="fee.js"></script><script src="remedy.js"></script>
+<script src="scenarii/pozov-borg-rozpyska.js"></script><script src="scenarii/vitryla-spozhyvach.js"></script><script src="scenarii/zalyttia-kvartyry.js"></script><script src="korabel-slots.js"></script><script src="korabel.js"></script>
+<script src="scenarii/sposib-zakhystu.js"></script><script src="sposib.js"></script>
+<script src="scenarii/konstruktor-752.js"></script><script src="konstruktor.js"></script><script src="scenarii/arhument-modeli.js"></script><script src="arhument.js"></script>
+<script src="zbir.js"></script>
+<script src="karta/dani-cpk.js"></script><script src="karta/rozvylky.js"></script><script src="karta/karta.js"></script>
+<script>
+{const V=['korabel','zakhyst','konstruktor','arhument','zbir','karta'],AL={sposib:'zakhyst'};
+const show=()=>{let h=(location.hash||'#korabel').slice(1);h=AL[h]||h;const v=V.includes(h)?h:'korabel';
+document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==v);
+document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));};
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
+const P=window.TZ_PARAMS;document.getElementById('checked').textContent='Норми звірено '+P.checked+' за zakon.rada.gov.ua: '+P.editions+'.';}
+</script>
+</body>
+</html>
