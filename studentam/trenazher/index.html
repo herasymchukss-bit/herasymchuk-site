@@ -47,16 +47,18 @@ footer div{max-width:1120px;margin:0 auto}footer p{margin:0 0 .6rem;max-width:90
 <h1>Навчальні тренажери з цивільного процесу</h1>
 <p>Зберіть позов як корабель, оберіть спосіб захисту, розберіть справжню постанову ВС, порахуйте судовий збір і знайдіть своє місце на карті ЦПК. Справи вигадані, усе працює у вашому браузері.</p>
 </div>
-<nav class="tabs" aria-label="Тренажери"><a href="#korabel">Корабель: позов</a><a href="#zakhyst">Як обрати спосіб захисту</a><a href="#konstruktor">Конструктор позову й аргументу</a><a href="#zbir">Судовий збір</a><a href="#karta">Карта ЦПК</a></nav>
+<nav class="tabs" aria-label="Тренажери"><a href="#korabel">Корабель: позов</a><a href="#zakhyst">Як обрати спосіб захисту</a><a href="#konstruktor">Позов із рішення ВС</a><a href="#arhument">Конструктор аргументу</a><a href="#zbir">Судовий збір</a><a href="#karta">Карта ЦПК</a></nav>
 <section id="korabel" class="view"><div data-korabel="pozov-borg-rozpyska,vitryla-spozhyvach,zalyttia-kvartyry"></div></section>
 <section id="zakhyst" class="view" hidden><div data-sposib></div></section>
 <section id="konstruktor" class="view" hidden><div data-konstruktor></div></section>
+<section id="arhument" class="view" hidden><div data-arhument></div></section>
 <section id="zbir" class="view" hidden><div data-zbir></div></section>
 <section id="karta" class="view" hidden><div data-karta data-tool-korabel="#korabel" data-tool-sposib="#zakhyst" data-tool-zbir="#zbir"></div></section>
 <noscript><p>Тренажери працюють з увімкненим JavaScript.</p></noscript>
 </main>
 <footer><div>
 <p>Ідея і зміст: Сергій Герасимчук, к.ю.н., доцент. Безкоштовний навчальний ресурс на вигаданих ситуаціях. Навчальний приклад, не юридична консультація; результату в справжній справі тренажер не обіцяє.</p>
+<p>Відкриті навчальні матеріали автора для самостійного навчання. Не є освітньою програмою чи освітньою послугою, не дають документа про освіту чи сертифіката і не є юридичною консультацією.</p>
 <p id="checked"></p>
 <p>Усе працює у вашому браузері: тренажер нічого не зберігає і нікуди не надсилає, без cookies і лічильників.</p>
 <p>© Сергій Герасимчук, 2026. Вільно для навчання з посиланням на автора і serhiiherasymchuk.com/studentam; передрук на сайтах, у збірниках чи курсах — лише з письмового дозволу.</p>
@@ -64,11 +66,11 @@ footer div{max-width:1120px;margin:0 auto}footer p{margin:0 0 .6rem;max-width:90
 <script src="params.js"></script><script src="fee.js"></script><script src="remedy.js"></script>
 <script src="scenarii/pozov-borg-rozpyska.js"></script><script src="scenarii/vitryla-spozhyvach.js"></script><script src="scenarii/zalyttia-kvartyry.js"></script><script src="korabel-slots.js"></script><script src="korabel.js"></script>
 <script src="scenarii/sposib-zakhystu.js"></script><script src="sposib.js"></script>
-<script src="scenarii/konstruktor-752.js"></script><script src="konstruktor.js"></script>
+<script src="scenarii/konstruktor-752.js"></script><script src="konstruktor.js"></script><script src="scenarii/arhument-modeli.js"></script><script src="arhument.js"></script>
 <script src="zbir.js"></script>
-<script src="karta/dani-cpk.js"></script><script src="karta/karta.js"></script>
+<script src="karta/dani-cpk.js"></script><script src="karta/rozvylky.js"></script><script src="karta/karta.js"></script>
 <script>
-{const V=['korabel','zakhyst','konstruktor','zbir','karta'],AL={sposib:'zakhyst'};
+{const V=['korabel','zakhyst','konstruktor','arhument','zbir','karta'],AL={sposib:'zakhyst'};
 const show=()=>{let h=(location.hash||'#korabel').slice(1);h=AL[h]||h;const v=V.includes(h)?h:'korabel';
 document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==v);
 document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));};

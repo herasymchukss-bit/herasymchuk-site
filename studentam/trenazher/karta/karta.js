@@ -106,6 +106,21 @@
     function stationArts(g) {
       return g.kids.map(function (k) { return k.kids.length ? '<li class="km-sub">' + esc(k.t) + '</li>' + stationArts(k) : (/^[\d\-–]+\./.test(k.t) ? artLi(k) : '<li class="km-sub"><a href="' + esc(url(k.a)) + '" target="_blank" rel="noopener">' + esc(k.t) + '</a>' + badges(k.m) + '</li>'); }).join('');
     }
+    /* Розвилки (задум автора 20.12.2026): обираєте, що сталося з позовом, і лінія продовжується до наслідку. Дані — karta/rozvylky.js. */
+    var FL = w.KARTA_FLOWS;
+    function flow(box, path) {
+      var N = FL.nodes, html = '', last = null, ids = [];
+      path.forEach(function (id) { var n = N[id]; while (n) { ids.push(id); last = n; if (n.go) { id = n.go; n = N[id]; } else n = null; } });
+      ids.forEach(function (id) { var n = N[id]; (n.steps || []).forEach(function (s) {
+        html += '<li class="km-fl-s km-fl-' + esc(n.kind || 'go') + '"><span class="km-fl-d" aria-hidden="true"></span><span>' + esc(s.t) + ' <a href="' + esc(url(s.a)) + '" target="_blank" rel="noopener">' + esc(s.r) + '</a></span></li>'; });
+        if (n.end) html += '<li class="km-fl-s km-fl-end"><span class="km-fl-d" aria-hidden="true"></span><b>' + esc(n.end) + '</b></li>'; });
+      var q = last && last.opts ? '<fieldset class="km-fl-q"><legend>' + esc(last.q) + '</legend>' + last.opts.map(function (o) { return '<button type="button" class="tz-opt" data-go="' + esc(o.go) + '">' + esc(o.t) + '</button>'; }).join('') + '</fieldset>' : '';
+      box.innerHTML = '<h4 class="km-fl-h">Розвилка: що сталося з позовом</h4><p class="tz-small">Оберіть, що вирішив суд, і лінія покаже, що далі. Це спрощена схема для навчання: повний перелік підстав у статтях за посиланнями.</p><ol class="km-fl-l">' + html + '</ol>' + q +
+        '<div class="kb-bar">' + (path.length > 1 ? '<button type="button" class="tz-btn km-fl-back">← Крок назад</button>' : '') + (path.length > 1 ? '<button type="button" class="tz-btn km-fl-re">Спочатку</button>' : '') + '</div>';
+      box.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { flow(box, path.concat(b.getAttribute('data-go'))); var f = box.querySelector('.km-fl-q button, .km-fl-back'); if (f) f.focus({ preventScroll: true }); }); });
+      var bk = box.querySelector('.km-fl-back'); if (bk) bk.addEventListener('click', function () { flow(box, path.slice(0, -1)); });
+      var re = box.querySelector('.km-fl-re'); if (re) re.addEventListener('click', function () { flow(box, [FL.start]); });
+    }
     function showSeg(i) {
       var b = blocks[i];
       var st = b.kids.filter(function (k) { return k.kids.length || !/^[\d\-–]+\./.test(k.t); });
@@ -116,14 +131,22 @@
         '<div class="km-track" tabindex="0" aria-label="Етапи: прокрутіть убік"><ol>' + st.map(function (g, j) {
           var kind = (g.m || '').split(':')[0];
           return '<li class="km-st ' + (j % 2 ? 'km-dn' : 'km-up') + (kind ? ' km-m-' + esc(kind) : '') + '"><div class="km-st-a"><ul>' + (g.kids.length ? stationArts(g) : '') + '</ul></div>' +
-            '<div class="km-st-n"><span class="km-st-d" aria-hidden="true">' + (j + 1) + '</span><a class="km-st-t" href="' + esc(url(g.a)) + '" target="_blank" rel="noopener">' + esc(g.t) + '</a>' + badges(g.m) + (g.desc ? '<span class="km-st-s">' + esc(g.desc) + '</span>' : '') + '</div></li>';
-        }).join('') + '<li class="km-st km-end"><div class="km-st-a"></div><div class="km-st-n"><span class="km-st-d" aria-hidden="true"></span><span class="km-st-t">' + (i + 1 < blocks.length ? 'Далі: ' + esc(blocks[i + 1].t) : 'Кінець кодексу') + '</span></div></li></ol></div>';
+            '<div class="km-st-n"><span class="km-st-d" aria-hidden="true">' + (j + 1) + '</span><a class="km-st-t" href="' + esc(url(g.a)) + '" target="_blank" rel="noopener">' + esc(g.t) + '</a>' + badges(g.m) + (g.desc ? '<span class="km-st-s">' + esc(g.desc) + '</span>' : '') +
+              (FL && FL.stations.indexOf(g.t) > -1 ? '<button type="button" class="km-fl-b" aria-expanded="false">Що сталося з позовом?</button>' : '') + '</div></li>';
+        }).join('') + '<li class="km-st km-end"><div class="km-st-a"></div><div class="km-st-n"><span class="km-st-d" aria-hidden="true"></span><span class="km-st-t">' + (i + 1 < blocks.length ? 'Далі: ' + esc(blocks[i + 1].t) : 'Кінець кодексу') + '</span></div></li></ol></div><div class="km-fl" hidden></div>';
       seg.hidden = false;
+      seg.querySelectorAll('.km-fl-b').forEach(function (fb) { fb.addEventListener('click', function () {
+        var box = seg.querySelector('.km-fl'), open = box.hidden;
+        seg.querySelectorAll('.km-fl-b').forEach(function (x) { x.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+        box.hidden = !open; if (open) { flow(box, [FL.start]); box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      }); });
+      /* Довгі списки: заголовки груп (учасники, сторони, заяви…) видно завжди, у кожній групі — перші 5 статей, решта за кнопкою. */
       seg.querySelectorAll('.km-st-a ul').forEach(function (ul) {
-        var li = ul.children; if (li.length <= 7) return;
-        for (var k = 6; k < li.length; k++) li[k].hidden = true;
-        var more = d.createElement('button'); more.type = 'button'; more.className = 'km-more'; more.textContent = 'Показати ще ' + (li.length - 6);
-        more.addEventListener('click', function () { for (var k = 6; k < li.length; k++) li[k].hidden = false; more.remove(); });
+        var li = Array.prototype.slice.call(ul.children), k = 0, hid = [];
+        li.forEach(function (x) { if (x.classList.contains('km-sub')) { k = 0; return; } k++; if (k > 5) { x.hidden = true; hid.push(x); } });
+        if (!hid.length) return;
+        var more = d.createElement('button'); more.type = 'button'; more.className = 'km-more'; more.textContent = 'Показати ще ' + hid.length + ' ст.';
+        more.addEventListener('click', function () { hid.forEach(function (x) { x.hidden = false; }); more.remove(); });
         ul.after(more);
       });
       seg.querySelector('.km-seg-x').addEventListener('click', function () { seg.hidden = true; line.forEach(function (x) { x.classList.remove('km-on'); x.setAttribute('aria-current', 'false'); }); line[i].focus(); });

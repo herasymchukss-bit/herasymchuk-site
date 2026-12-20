@@ -127,3 +127,12 @@
 .kb-px:hover{background:var(--red)}
 .kb-px:focus-visible,.kb-pin:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:480px){.kb-px{width:32px;height:32px;margin-top:-16px;font-size:18px}}
+.ar-model,.ar-task{margin:1.2rem 0;padding:1.2rem 1.25rem;background:#fff;border:1px solid #E1DDD3;box-shadow:0 10px 28px rgba(9,26,46,.06)}
+.ar-model{border-top:3px solid #091A2E}.ar-task{border-top:3px solid #C5A56A}
+.ar-formula{font:600 .95rem Inter,system-ui,sans-serif;color:#7a5e2b;letter-spacing:.02em}
+.ar-h{font:700 1.1rem "Playfair Display",Georgia,serif;color:#091A2E;margin:1rem 0 .5rem}
+.ar-case{background:#F8F7F3;border-left:3px solid #C5A56A;padding:.7rem .9rem;margin:0 0 .8rem;font:400 1rem/1.55 "Source Serif 4",Georgia,serif}
+.ar-ex{display:grid;grid-template-columns:minmax(7rem,auto) 1fr;gap:.5rem 1rem;margin:0}
+.ar-ex dt{font:700 .9rem Inter,system-ui,sans-serif;color:#091A2E;padding-top:.15rem}
+.ar-ex dd{margin:0;font:400 1rem/1.55 "Source Serif 4",Georgia,serif;border-left:2px solid #E1DDD3;padding-left:.8rem}
+@media(max-width:600px){.ar-ex{grid-template-columns:1fr}.ar-ex dd{margin-bottom:.4rem}}

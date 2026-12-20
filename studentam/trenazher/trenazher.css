@@ -201,3 +201,19 @@ a.km-st-t:hover{text-decoration:underline}
 @media (max-width:600px){.km-track ol{grid-auto-columns:13.5rem}}
 .tz #zb-sum{font:inherit;font-size:16px;padding:.45rem .5rem;border:1px solid #b9c0cb;border-radius:3px;background:#fff;width:100%;box-sizing:border-box}
 .tz select,.tz #zb-sum{min-height:44px}
+.km-more{margin:.3rem 0 0;border:1px solid var(--tz-rule);background:#fff;color:var(--tz-navy);font:600 .8rem Inter,system-ui,sans-serif;padding:.35rem .7rem;border-radius:999px;cursor:pointer;min-height:36px}
+.km-more:hover{border-color:var(--tz-gold)}
+/* Розвилки на карті */
+.km-fl-b{display:block;margin:.45rem auto 0;min-height:44px;padding:.35rem .8rem;border:1px solid var(--tz-gold);border-radius:22px;background:#fff;color:var(--tz-navy);font:600 .85rem/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.km-fl-b:hover,.km-fl-b[aria-expanded="true"]{background:var(--tz-navy);color:#fff;border-color:var(--tz-navy)}
+.km-fl{border-top:1px solid var(--tz-rule);margin-top:.8rem;padding-top:.8rem;animation:kmIn .3s ease-out}
+.km-fl-h{margin:0 0 .2rem;font:600 1.1rem/1.3 "Playfair Display",Georgia,serif;color:var(--tz-navy)}
+.km-fl-l{list-style:none;margin:.8rem 0;padding:0 0 0 .2rem}
+.km-fl-s{position:relative;display:flex;gap:.7rem;padding:0 0 .9rem;animation:kmIn .3s ease-out}
+.km-fl-s::before{content:"";position:absolute;left:8px;top:18px;bottom:0;width:3px;background:var(--tz-gold)}
+.km-fl-s:last-child::before{display:none}
+.km-fl-d{flex:none;width:19px;height:19px;border-radius:50%;background:#fff;border:3px solid var(--tz-gold);margin-top:2px;position:relative;z-index:1}
+.km-fl-side .km-fl-d{border-color:#b7791f}.km-fl-stop .km-fl-d{border-color:#a4262c;background:#fbeaea}.km-fl-ok .km-fl-d{background:var(--tz-gold)}
+.km-fl-end .km-fl-d{background:var(--tz-navy);border-color:var(--tz-navy)}
+.km-fl-q{border:0;padding:0;margin:0 0 .6rem}.km-fl-q legend{font-weight:600;margin-bottom:.4rem}
+@media (prefers-reduced-motion:reduce){.km-fl,.km-fl-s{animation:none}}

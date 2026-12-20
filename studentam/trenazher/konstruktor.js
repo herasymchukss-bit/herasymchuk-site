@@ -8,16 +8,16 @@
   function mount(root, K) {
     if (!root || !K) return;
     root.classList.add('ks');
-    var src = K.source;
     root.innerHTML = '<p class="tz-badge">Навчальний тренажер · справжня постанова ВС · не юридична консультація</p>' +
-      '<h2 class="kb-h">Конструктор: від рішення до позову й аргументу</h2>' +
-      '<figure class="ks-src"><figcaption>' + esc(src.title) + '</figcaption><blockquote>' + esc(src.quote) + '</blockquote><p class="tz-small">' + esc(src.note) + ' <span class="tz-links">' + links(src.links) + '</span></p></figure>' +
-      '<div class="kb-pick" role="group" aria-label="Оберіть завдання"><span class="kb-pick-l">Завдання:</span>' + K.tasks.map(function (t, i) { return '<button type="button" data-t="' + i + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + esc(t.tab) + '</button>'; }).join('') + '</div>' +
+      '<h2 class="kb-h">Позов із рішення: розберіть справжню справу</h2>' +
+      (K.tasks.length < 2 ? '' : '<div class="kb-pick" role="group" aria-label="Оберіть завдання"><span class="kb-pick-l">Завдання:</span>' + K.tasks.map(function (t, i) { return '<button type="button" data-t="' + i + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + esc(t.tab) + '</button>'; }).join('') + '</div>') +
       '<div class="ks-task"></div>';
     var box = root.querySelector('.ks-task');
     function task(ti) {
-      var T = K.tasks[ti], st = T.steps.map(function () { return { tries: 0, done: false }; });
-      box.innerHTML = '<p class="ks-lead">' + esc(T.lead) + '</p><p class="kb-score ks-score" aria-live="polite"></p><ol class="ks-chain">' + T.steps.map(function (s, i) {
+      var T = K.tasks[ti], st = T.steps.map(function () { return { tries: 0, done: false }; }), src = T.source || {};
+      var fresh = box.cloneNode(false); box.parentNode.replaceChild(fresh, box); box = fresh;
+      box.innerHTML = '<figure class="ks-src"><figcaption>' + esc(src.title || '') + '</figcaption>' + (src.quote ? '<blockquote>' + esc(src.quote) + '</blockquote>' : (src.desc ? '<p>' + esc(src.desc) + '</p>' : '')) + '<p class="tz-small">' + esc(src.note || '') + ' <span class="tz-links">' + links(src.links) + '</span></p></figure>' +
+        '<p class="ks-lead">' + esc(T.lead) + '</p><p class="kb-score ks-score" aria-live="polite"></p><ol class="ks-chain">' + T.steps.map(function (s, i) {
         return '<li class="ks-step" data-i="' + i + '"><div class="ks-role"><span class="ks-n">' + (i + 1) + '</span>' + esc(s.role) + '</div><fieldset class="tz-q"><legend>' + esc(s.q) + '</legend>' +
           shuffle(s.options.map(function (o, j) { return j; })).map(function (j) { return '<button type="button" class="tz-opt" data-o="' + j + '">' + esc(s.options[j].t) + '</button>'; }).join('') + '<div class="tz-fb" hidden></div></fieldset></li>';
       }).join('') + '</ol><div class="ks-out" hidden></div>';
@@ -52,10 +52,10 @@
         out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
-    root.querySelector('.kb-pick').addEventListener('click', function (e) {
+    if (root.querySelector('.kb-pick')) root.querySelector('.kb-pick').addEventListener('click', function (e) {
       var b = e.target.closest('[data-t]'); if (!b) return;
       root.querySelectorAll('.kb-pick [data-t]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      var fresh = box.cloneNode(false); box.parentNode.replaceChild(fresh, box); box = fresh; task(+b.getAttribute('data-t'));
+      task(+b.getAttribute('data-t'));
     });
     task(0);
   }
