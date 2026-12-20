@@ -14,14 +14,15 @@
 .kb-ship{position:relative}
 .kb-ship svg{display:block;width:100%;height:auto;overflow:visible}
 .kb-ship path[fill="var(--sea)"]{fill:var(--sea)}
-.kb-pin{position:absolute;transform:translate(-50%,-50%);min-height:40px;padding:4px 12px;border-radius:20px;border:2px dashed var(--navy);background:rgba(248,247,243,.92);color:var(--navy);font:600 14px/1.1 Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.kb-pin:hover{transform:translate(-50%,-50%) scale(1.06)}
+.kb-pw{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;z-index:2}
+.kb-pin{position:relative;min-height:40px;padding:4px 12px;border-radius:20px;border:2px dashed var(--navy);background:rgba(248,247,243,.92);color:var(--navy);font:600 14px/1.1 Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.kb-pin:hover{transform:scale(1.06)}
 .kb-pin.on,.kb-pin.ok,.kb-pin.bad{border-style:solid}
 .kb-pin.on{background:#fff}
 .kb-pin.ok{background:var(--gold);border-color:var(--goldt);color:#1d1500;box-shadow:0 0 12px rgba(212,175,90,.75)}
 .kb-pin.bad{background:var(--red);border-color:#fff;color:#fff}
 .kb-pin[aria-pressed=true]{box-shadow:0 0 0 3px var(--sky),0 0 0 6px var(--navy)}
-.kb-pin.over{transform:translate(-50%,-50%) scale(1.1)}
+.kb-pin.over{transform:scale(1.1)}
 .kb g[data-s]{fill:transparent;stroke:var(--navy);stroke-width:2.5;stroke-dasharray:7 6;stroke-linejoin:round;stroke-linecap:round;transition:fill .25s}
 .kb g[data-s].on{fill:var(--paper);stroke-dasharray:none}
 .kb g[data-s].ok{fill:var(--gold);stroke:#5c4100;stroke-dasharray:none;filter:drop-shadow(0 0 8px rgba(212,175,90,.85))}
@@ -120,3 +121,9 @@
 .kb-tw-o .tz-opt.tz-opt-ok{border-color:#7a5e2b;background:#f7f0df}
 .kb-tw-o .tz-opt.tz-opt-bad{border-color:#c01f2b;background:#fbecea;text-decoration:line-through}
 .kb-tw [data-tw-next]{margin-top:.6rem;display:block}
+
+.kb-px{position:absolute;left:100%;top:50%;margin:-18px 0 0 3px;width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:var(--navy);color:#fff;font:700 20px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.kb-px[hidden]{display:none}
+.kb-px:hover{background:var(--red)}
+.kb-px:focus-visible,.kb-pin:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:480px){.kb-px{width:32px;height:32px;margin-top:-16px;font-size:18px}}

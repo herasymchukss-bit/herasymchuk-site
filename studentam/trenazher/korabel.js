@@ -42,7 +42,7 @@
       sinkBox.hidden = false; setTimeout(function () { var b = sinkBox.querySelector('button'); if (b) b.focus({ preventScroll: true }); }, 50);
     }
     function raise() { $('.kb-ship').classList.remove('kb-sink'); sinkBox.hidden = true; var pin = root.querySelector('[data-p="' + S.cur + '"]'); if (pin) pin.focus({ preventScroll: true }); }
-    pinsBox.innerHTML = slots.map(function (s) { return '<button type="button" class="kb-pin" data-p="' + s.id + '" style="left:' + s.x + '%;top:' + s.y + '%"></button>'; }).join('');
+    pinsBox.innerHTML = slots.map(function (s) { return '<span class="kb-pw" style="left:' + s.x + '%;top:' + s.y + '%"><button type="button" class="kb-pin" data-p="' + s.id + '"></button><button type="button" class="kb-px" data-px="' + s.id + '" hidden aria-label="Зняти деталь із гнізда «' + esc(s.name) + '»" title="Зняти деталь">×</button></span>'; }).join('');
 
     var okCount = function () { return slots.filter(function (s) { return S.state[s.id] === 'ok'; }).length; };
     var slotOf = function (pid) { for (var k in S.put) if (S.put[k] === pid) return k; return null; };
@@ -92,7 +92,8 @@
         var cl = S.state[x.id] || (S.put[x.id] != null ? 'on' : ''), g = root.querySelector('[data-s="' + x.ship + '"]'), b = root.querySelector('[data-p="' + x.id + '"]');
         if (g) g.setAttribute('class', cl);
         b.className = 'kb-pin ' + cl; b.setAttribute('aria-pressed', x.id === S.cur ? 'true' : 'false');
-        b.textContent = (S.state[x.id] === 'ok' ? '✓ ' : S.state[x.id] === 'bad' ? '✕ ' : '') + x.name;
+        b.textContent = (S.state[x.id] === 'ok' ? '✓ ' : S.state[x.id] === 'bad' ? '! ' : '') + x.name;
+        var px = root.querySelector('[data-px="' + x.id + '"]'); if (px) px.hidden = !(cl === 'on' || cl === 'bad');
         b.setAttribute('aria-label', x.name + ': ' + x.what + '. ' + ({ ok: 'Правильно', bad: 'Помилка', on: 'Деталь на місці, ще не перевірено' }[cl] || 'Порожньо'));
       });
       var fb = !p || !st ? '' : st === 'ok' ? '<div class="kb-fb ok"><b>Деталь справна</b></div>'
@@ -200,6 +201,7 @@
 
     root.addEventListener('click', function (e) {
       var t = e.target.closest('button'); if (!t || !root.contains(t)) return;
+      if (t.hasAttribute('data-px')) { var xs = t.getAttribute('data-px'); unplace(xs); var xp = root.querySelector('[data-p="' + xs + '"]'); if (xp) xp.focus({ preventScroll: true }); return; }
       if (t.hasAttribute('data-p')) { S.cur = t.getAttribute('data-p'); draw(); return; }
       if (t.hasAttribute('data-c')) { place(t.getAttribute('data-c'), S.cur); return; }
       if (t.hasAttribute('data-tw-s')) { twSlot(t); return; }
